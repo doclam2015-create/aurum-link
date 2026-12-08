@@ -15,13 +15,14 @@
 <link rel="preload" href="assets/symbols.webp" as="image" type="image/webp">
 <link rel="preload" href="assets/themes.webp" as="image" type="image/webp">
 <link rel="preload" href="assets/wolf.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="css/app.css?v=81">
+<link rel="stylesheet" href="css/app.css?v=83">
 <title>Aurum Link</title>
 </head>
 <body data-game="xlink">
 <div id="app">
   <header class="top">
     <button id="btnLobby" class="icon" aria-label="Elegir juego"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button>
+    <button id="ayi-btn" class="icon" type="button" title="Ayuda (tecla ?)" aria-label="Ayuda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.25"/></svg></button>
     <div class="logo"><span id="gameName">Aurum Link</span><small id="gameTag"></small></div>
     <button id="btnTheme" class="icon" aria-label="Modo claro u oscuro"><svg viewBox="0 0 24 24"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2"/></g></svg></button>
     <button id="btnSettings" class="icon" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.4 5.1 1.9 1.5-2 3.4-2.3-.8a8 8 0 0 1-1.9 1.1L15.7 21h-4l-.4-2.4a8 8 0 0 1-1.9-1.1l-2.3.8-2-3.4 1.9-1.5a8 8 0 0 1 0-2.2L5.1 9.7l2-3.4 2.3.8a8 8 0 0 1 1.9-1.1L11.7 3.6h4l.4 2.4a8 8 0 0 1 1.9 1.1l2.3-.8 2 3.4-1.9 1.5a8 8 0 0 1 0 2.2z" fill-rule="evenodd"/></svg></button>
@@ -44,7 +45,7 @@
       <button id="btnInfo" class="ctl"><b>i</b><small>PAGOS</small></button>
       <button id="btnAuto" class="ctl"><b>AUTO</b><small id="autoCount"></small></button>
       <button id="btnSpin" class="spin" aria-label="Girar"><span class="ring"></span><span id="spinLabel">GIRAR</span><small id="spinSub"></small></button>
-      <button id="btnTurbo" class="ctl"><b>⚡ <span id="speedVal">1×</span></b><small>VELOCIDAD</small></button>
+      <button id="btnTurbo" class="ctl"><b><svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.5h6.5L10 22l9-11.5h-6.5z"/></svg><span id="speedVal">1×</span></b><small>VELOCIDAD</small></button>
       <button id="btnExtra" class="ctl extra" hidden><b id="extraLabel">BONO</b><small id="extraSub"></small></button>
     </div>
   </section>
@@ -55,11 +56,12 @@
   <div class="lobby-inner">
     <div class="lobby-head">
       <div class="brand">AURUM <span>LINK</span></div>
-      <button id="lobbyClose" class="icon" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button>
+      <div class="lobby-acts"><button class="icon" type="button" onclick="abrirAyuda()" aria-label="Ayuda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.25"/></svg></button>
+      <button id="lobbyClose" class="icon" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button></div>
     </div>
     <p class="lobby-sub">Elige tu máquina · cada una con una dinámica distinta</p>
     <div id="lobbyGrid" class="lobby-grid"></div>
-    <button id="btnInstall" class="install">⬆︎ Instalar en iPhone / iPad</button>
+    <button id="btnInstall" class="install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Instalar en iPhone / iPad</button>
     <p class="fine">Créditos ficticios · sin dinero real · sin compras · <span id="verLabel"></span></p>
   </div>
 </div>
@@ -72,21 +74,19 @@
 </div>
 
 <div id="loader"><div class="brand">AURUM <span>LINK</span></div><div class="bar"><i></i></div></div>
-<script type="module" src="js/app.js?v=81"></script>
+<script type="module" src="js/app.js?v=83"></script>
 <!--AYUDA-INTEGRADA-->
 <style>
-#ayi-btn{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483000;width:38px;height:38px;border-radius:50%;border:0;background:#1f6feb;color:#fff;font:700 19px -apple-system,system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.35);cursor:pointer;opacity:.9}
-#ayi-fondo{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:14px}
+#ayi-fondo{position:fixed;inset:0;z-index:2147483001;background:rgba(5,2,8,.66);display:flex;align-items:center;justify-content:center;padding:14px}
 #ayi-fondo[hidden]{display:none}
-#ayi-caja{background:#fff;color:#1b2430;max-width:640px;width:100%;max-height:calc(100vh - 28px);overflow:auto;-webkit-overflow-scrolling:touch;border-radius:16px;padding:20px 22px;font:15px/1.45 -apple-system,system-ui,sans-serif;text-align:left;box-shadow:0 10px 40px rgba(0,0,0,.35)}
-#ayi-caja h2{margin:0 0 6px;font-size:20px} #ayi-caja h3{margin:14px 0 2px;font-size:15.5px} #ayi-caja p{margin:0;color:#4a5566}
+#ayi-caja{background:linear-gradient(#24122e,#0d0612);color:#fff6e0;border:1px solid var(--line);max-width:640px;width:100%;max-height:calc(100vh - 28px);overflow:auto;-webkit-overflow-scrolling:touch;border-radius:20px;padding:20px 22px;font:15px/1.5 var(--font);text-align:left;box-shadow:0 12px 40px rgba(0,0,0,.6);-webkit-user-select:text;user-select:text}
+#ayi-caja h2{margin:0 0 6px;font-size:21px;color:var(--accent)} #ayi-caja h3{margin:16px 0 2px;font-size:15.5px;color:var(--accent)} #ayi-caja p{margin:0;color:#e9dcc6}
+#ayi-caja b{color:#fff}
 #ayi-caja table{border-spacing:0 3px} #ayi-caja td{padding-right:14px;vertical-align:top}
-#ayi-cerrar{display:block;margin:16px auto 0;padding:9px 28px;border:0;border-radius:10px;background:#1f6feb;color:#fff;font:600 15px -apple-system,system-ui,sans-serif;cursor:pointer}
-@media (prefers-color-scheme:dark){#ayi-caja{background:#1d232b;color:#e6ebf2} #ayi-caja p{color:#a9b4c2}}
+#ayi-cerrar{display:block;margin:18px auto 0;min-height:46px;padding:0 34px;border-radius:14px;font-weight:900;font-size:16px;color:#2a1400;background:linear-gradient(#fff3c0,var(--accent) 55%,#b8741a);box-shadow:0 3px 0 rgba(0,0,0,.5)}
 </style>
-<button id="ayi-btn" type="button" title="Ayuda (tecla ?)" aria-label="Ayuda">?</button>
 <div id="ayi-fondo" hidden role="dialog" aria-label="Ayuda"><div id="ayi-caja">
-<h2>Ayuda: Aurum Link</h2><p>Colección de 15 tragamonedas con créditos ficticios: sin dinero real ni compras.</p><h3>Jugar</h3><p>Elija un juego y pulse <b>GIRAR</b>. <b>AUTO</b> hace giros automáticos y ⚡ cambia la velocidad.</p><h3>Premios y bonos</h3><p>Cada juego tiene sus símbolos especiales: dispersores que dan giros gratis, wilds, multiplicadores y jackpots. <b>BONO</b> muestra o activa la ronda especial del juego.</p><h3>Créditos</h3><p>Si se agotan los créditos, el juego lo avisa; son ficticios.</p><h3>Instalar</h3><p>«Instalar en iPhone / iPad» explica cómo agregarlo a la pantalla de inicio.</p>
+<h2>Ayuda: Aurum Link</h2><p>Colección de 15 tragamonedas con créditos ficticios: sin dinero real ni compras.</p><h3>Jugar</h3><p>Elija un juego y pulse <b>GIRAR</b>. <b>AUTO</b> hace giros automáticos y <b>VELOCIDAD</b> cambia el ritmo de giro.</p><h3>Premios y bonos</h3><p>Cada juego tiene sus símbolos especiales: dispersores que dan giros gratis, wilds, multiplicadores y jackpots. <b>BONO</b> muestra o activa la ronda especial del juego.</p><h3>Créditos</h3><p>Si se agotan los créditos, el juego lo avisa; son ficticios.</p><h3>Instalar</h3><p>«Instalar en iPhone / iPad» explica cómo agregarlo a la pantalla de inicio.</p>
 <button id="ayi-cerrar" type="button">Cerrar</button></div></div>
 <script>(function(){var f=document.getElementById('ayi-fondo');function a(){f.hidden=false}function c(){f.hidden=true}
 document.getElementById('ayi-btn').onclick=a;document.getElementById('ayi-cerrar').onclick=c;
